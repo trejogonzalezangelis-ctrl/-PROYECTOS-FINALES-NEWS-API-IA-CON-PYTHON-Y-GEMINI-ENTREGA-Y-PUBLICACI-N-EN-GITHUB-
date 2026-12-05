@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AURUM NEWS — The Gold Standard in Global Journalism. Portal de noticias editorial con cobertura global, lectura completa, traducción multiidioma y narración por voz." />
+  <title>AURUM NEWS — The Gold Standard in Global Journalism</title>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Google Fonts: Cinzel, Playfair Display, Montserrat, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Devicon para ecosistema de tecnologías del autor -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-root" class="app-root">
+    <!-- HEADER STICKY -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner container">
+        <a href="#top" class="brand-link" aria-label="AURUM NEWS Inicio">
+          <img src="/assets/logo.svg" alt="AURUM NEWS" class="brand-logo" width="230" height="46" />
+        </a>
+
+        <div class="search-wrapper" role="search">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar noticias, temas o fuentes..."
+            aria-label="Buscar noticias"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-clear-btn hidden"
+            aria-label="Limpiar búsqueda"
+            title="Limpiar búsqueda"
+          >
+            ✕
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="header-controls"
+          aria-label="Abrir menú de filtros"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="header-controls" class="header-controls" aria-label="Filtros y preferencias">
+          <div class="control-group">
+            <label for="country-select" class="sr-only" data-i18n="filterCountry">País</label>
+            <select id="country-select" class="editorial-select" aria-label="País">
+              <option value="all" data-i18n="countryAll">🌎 Todos los países</option>
+              <option value="es">🇪🇸 España</option>
+              <option value="mx">🇲🇽 México</option>
+              <option value="us">🇺🇸 EE. UU.</option>
+              <option value="co">🇨🇴 Colombia</option>
+              <option value="ar">🇦🇷 Argentina</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="api-lang-select" class="sr-only" data-i18n="filterLang">Idioma noticias</label>
+            <select id="api-lang-select" class="editorial-select" aria-label="Idioma de noticias">
+              <option value="all" data-i18n="langAll">🌐 Todos</option>
+              <option value="es">ES · Español</option>
+              <option value="en">EN · English</option>
+              <option value="fr">FR · Français</option>
+            </select>
+          </div>
+
+          <label class="switch-control" for="image-only-switch" title="Solo noticias con fotografía">
+            <input type="checkbox" id="image-only-switch" />
+            <span class="switch-slider" aria-hidden="true"></span>
+            <span class="switch-label" data-i18n="withPhoto">Con Foto</span>
+          </label>
+
+          <div class="ui-lang-switcher" role="group" aria-label="Idioma de interfaz">
+            <button type="button" class="ui-lang-btn active" data-lang="es">ES</button>
+            <button type="button" class="ui-lang-btn" data-lang="en">EN</button>
+            <button type="button" class="ui-lang-btn" data-lang="fr">FR</button>
+          </div>
+
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="theme-toggle-btn"
+            aria-label="Cambiar tema claro u oscuro"
+            title="Alternar tema"
+          >
+            <span id="theme-icon-sun" class="theme-icon hidden" aria-hidden="true">☀️</span>
+            <span id="theme-icon-moon" class="theme-icon" aria-hidden="true">🌙</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- BARRA DE 8 CATEGORÍAS -->
+      <div class="categories-bar-wrapper">
+        <div class="container">
+          <div id="categories-bar" class="categories-bar" role="tablist" aria-label="Categorías de noticias">
+            <button type="button" class="cat-btn active" data-category="top" role="tab" aria-selected="true">
+              <span class="cat-icon">🏛️</span>
+              <span data-i18n="catTop">Principales</span>
+            </button>
+            <button type="button" class="cat-btn" data-category="business" role="tab" aria-selected="false">
+              <span class="cat-icon">📈</span>
+              <span data-i18n="catBusiness">Negocios</span>
+            </button>
+            <button type="button" class="cat-btn" data-category="technology" role="tab" aria-selected="false">
+              <span class="cat-icon">💻</span>
+              <span data-i18n="catTechnology">Tecnología</span>
+            </button>
+            <button type="button" class="cat-btn" data-category="science" role="tab" aria-selected="false">
+              <span class="cat-icon">🔬</span>
+              <span data-i18n="catScience">Ciencia</span>
+            </button>
+            <button type="button" class="cat-btn" data-category="health" role="tab" aria-selected="false">
+              <span class="cat-icon">🩺</span>
+              <span data-i18n="catHealth">Salud</span>
+            </button>
+            <button type="button" class="cat-btn" data-category="sports" role="tab" aria-selected="false">
+              <span class="cat-icon">🏆</span>
+              <span data-i18n="catSports">Deportes</span>
+            </button>
+            <button type="button" class="cat-btn" data-category="entertainment" role="tab" aria-selected="false">
+              <span class="cat-icon">🎭</span>
+              <span data-i18n="catEntertainment">Entretenimiento</span>
+            </button>
+            <button type="button" class="cat-btn" data-category="world" role="tab" aria-selected="false">
+              <span class="cat-icon">🌍</span>
+              <span data-i18n="catWorld">Mundo</span>
+            </button>
+            <button type="button" id="saved-view-btn" class="cat-btn saved-nav-btn" role="tab" aria-selected="false">
+              <span class="cat-icon">🔖</span>
+              <span data-i18n="savedTab">Guardadas</span>
+              <span id="saved-count-badge" class="saved-count-badge">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TICKER DE ÚLTIMA HORA -->
+      <div class="breaking-ticker-bar">
+        <div class="container ticker-inner">
+          <span class="breaking-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="breakingLabel">ÚLTIMA HORA</span>
+          </span>
+          <div class="ticker-viewport">
+            <div id="ticker-track" class="ticker-track">
+              <span>AURUM NEWS — Cargando despachos editoriales globales...</span>
+            </div>
+          </div>
+          <div id="cache-status-pill" class="cache-status-pill" title="Estado de caché local">
+            <span class="cache-dot"></span>
+            <span id="cache-status-text">LIVE</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BANNER MODO DEMOSTRACIÓN -->
+    <div id="demo-banner" class="demo-banner hidden" role="status">
+      <div class="container demo-banner-inner">
+        <span class="demo-badge">DEMO</span>
+        <p id="demo-banner-text" data-i18n="demoBannerText">
+          Modo Demostración activo: mostrando catálogo editorial curado. Configura NEWSDATA_API_KEY en tu archivo .env para conectar noticias en vivo.
+        </p>
+      </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="top" class="main-content container">
+      <section class="editorial-toolbar" aria-label="Resumen de edición">
+        <div class="toolbar-title-group">
+          <h1 id="section-heading" class="section-heading" data-i18n="editionTitle">Edición Global</h1>
+          <p id="results-meta" class="results-meta">16 despachos editoriales</p>
+        </div>
+        <button type="button" id="refresh-btn" class="btn-gold-outline" data-i18n="refreshBtn">
+          ↻ Actualizar edición
+        </button>
+      </section>
+
+      <!-- MENSAJE DE ESTADO / ERROR -->
+      <div id="status-alert" class="status-alert hidden" role="alert"></div>
+
+      <!-- GRID DE 16 NOTICIAS -->
+      <section id="news-grid" class="news-grid" aria-live="polite" aria-label="Listado de noticias">
+        <!-- Renderizado dinámico de 16 tarjetas o skeleton loaders -->
+      </section>
+
+      <!-- PAGINACIÓN -->
+      <nav id="pagination-nav" class="pagination-nav" aria-label="Paginación de noticias">
+        <!-- Renderizado dinámico -->
+      </nav>
+    </main>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-title">AURUM NEWS — The Gold Standard in Global Journalism</span>
+          <p class="footer-copy" data-i18n="footerCopy">
+            © 2026 Ing. Juancito Peña Vizcaíno · Todos los derechos reservados · Accesibilidad WCAG 2.2 AAA
+          </p>
+        </div>
+        <a href="#top" class="back-to-top-btn" data-i18n="backToTop">↑ Volver arriba</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL DUAL: MODO NOTICIA COMPLETA + WEBVIEW -->
+  <div id="article-modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
+    <div class="modal-container" id="modal-container">
+      <!-- BARRA SUPERIOR DEL MODAL CON PESTAÑAS Y BOTONES ALINEADOS -->
+      <div class="modal-header-bar">
+        <div class="modal-tabs" role="tablist" aria-label="Modos de lectura">
+          <button type="button" id="tab-full-article" class="modal-tab-btn active" role="tab" aria-selected="true" data-i18n="tabFull">
+            📰 Noticia Completa
+          </button>
+          <button type="button" id="tab-webview" class="modal-tab-btn" role="tab" aria-selected="false" data-i18n="tabWeb">
+            🌐 Vista Web
+          </button>
+        </div>
+
+        <div class="modal-header-actions">
+          <button
+            type="button"
+            id="modal-save-btn"
+            class="modal-action-btn"
+            aria-label="Guardar noticia"
+          >
+            ☆ Guardar
+          </button>
+          <a
+            id="modal-official-source-top"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="modal-action-btn btn-gold-solid"
+            data-i18n="goOfficialSource"
+          >
+            Ir a la fuente oficial ↗
+          </a>
+          <button type="button" id="modal-close-btn" class="modal-action-btn btn-modal-close" aria-label="Cerrar ventana" data-i18n="closeBtn">
+            ✕ Cerrar
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 1: NOTICIA COMPLETA -->
+      <div id="panel-full-article" class="modal-panel">
+        <div class="modal-article-scroll">
+          <div class="modal-hero-wrapper">
+            <img id="modal-hero-img" src="/assets/fallback-news.svg" alt="Imagen de noticia" class="modal-hero-img" />
+            <span id="modal-category-badge" class="modal-category-badge">TOP</span>
+          </div>
+
+          <div class="modal-article-body">
+            <div id="modal-translation-notice" class="translation-notice hidden"></div>
+
+            <h2 id="modal-article-title" class="modal-article-title">Título del artículo</h2>
+
+            <!-- METADATOS EDITORIALES -->
+            <div class="modal-meta-grid" id="modal-meta-grid">
+              <span class="meta-chip" id="meta-source">Fuente: —</span>
+              <span class="meta-chip" id="meta-author">Autor: —</span>
+              <span class="meta-chip" id="meta-date">Fecha: —</span>
+              <span class="meta-chip" id="meta-words">Palabras: —</span>
+              <span class="meta-chip" id="meta-readtime">Lectura: —</span>
+            </div>
+
+            <!-- CONSOLA DE NARRACIÓN POR VOZ (TTS ESTÁNDAR JPV PRO) -->
+            <section class="tts-console" aria-label="Reproductor de narración por voz">
+              <div class="tts-top-row">
+                <div class="tts-status-indicator">
+                  <span id="tts-wave-dot" class="audio-wave-dot"></span>
+                  <span id="tts-status-label" class="tts-status-label" data-i18n="ttsReady">Narración por voz lista</span>
+                  <div id="tts-equalizer" class="tts-equalizer" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <span id="tts-lang-badge" class="tts-lang-badge">ES</span>
+              </div>
+
+              <div class="tts-controls-row">
+                <div class="tts-playback-buttons">
+                  <button type="button" id="tts-play-btn" class="tts-btn tts-btn-primary" data-i18n="ttsListen">▶ Escuchar</button>
+                  <button type="button" id="tts-pause-btn" class="tts-btn" disabled data-i18n="ttsPause">⏸ Pausar</button>
+                  <button type="button" id="tts-resume-btn" class="tts-btn" disabled data-i18n="ttsResume">⏯ Reanudar</button>
+                  <button type="button" id="tts-stop-btn" class="tts-btn" disabled data-i18n="ttsStop">⏹ Detener</button>
+                </div>
+
+                <div class="tts-volume-console" aria-label="Control de volumen">
+                  <span id="tts-volume-icon" class="tts-volume-icon" aria-hidden="true">🔊</span>
+                  <button type="button" id="tts-vol-down" class="vol-step-btn" aria-label="Bajar volumen">[-]</button>
+                  <input type="range" id="tts-vol-slider" min="0" max="100" value="90" class="tts-vol-slider" aria-label="Nivel de volumen" />
+                  <button type="button" id="tts-vol-up" class="vol-step-btn" aria-label="Subir volumen">[+]</button>
+                  <span id="tts-vol-badge" class="tts-vol-badge">90%</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- TARJETA DE PUNTOS CLAVE -->
+            <section class="key-takeaways-card" aria-label="Puntos clave">
+              <h3 class="takeaways-title" data-i18n="keyTakeawaysTitle">✦ Puntos Clave · Key Takeaways</h3>
+              <ul id="modal-takeaways-list" class="takeaways-list"></ul>
+            </section>
+
+            <!-- CUERPO EDITORIAL LEGIBLE -->
+            <article id="modal-paragraphs-container" class="modal-paragraphs-container">
+              <!-- Párrafos extraídos o completos -->
+            </article>
+
+            <!-- BARRA DE DIFUSIÓN Y FUENTE OFICIAL ALINEADA -->
+            <div class="modal-share-bar">
+              <div class="share-buttons-group">
+                <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn share-btn">WhatsApp</a>
+                <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn share-btn">X / Twitter</a>
+                <button type="button" id="share-native" class="modal-action-btn share-btn" data-i18n="shareNative">Compartir</button>
+                <button type="button" id="share-copy" class="modal-action-btn share-btn" data-i18n="copyLink">Copiar enlace</button>
+              </div>
+              <a
+                id="modal-official-source-bottom"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="modal-action-btn btn-gold-solid"
+                data-i18n="goOfficialSource"
+              >
+                Ir a la fuente oficial ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: VISTA WEB (WEBVIEW) -->
+      <div id="panel-webview" class="modal-panel hidden">
+        <div class="webview-toolbar">
+          <span id="webview-url-display" class="webview-url-display">https://...</span>
+          <div class="webview-actions">
+            <button type="button" id="webview-reload-btn" class="modal-action-btn" data-i18n="reloadWeb">↻ Recargar</button>
+            <a
+              id="webview-official-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-action-btn btn-gold-solid"
+              data-i18n="goOfficialSource"
+            >
+              Ir a la fuente oficial ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="webview-frame-wrap">
+          <iframe
+            id="webview-iframe"
+            title="Vista web de la noticia"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+            referrerpolicy="no-referrer"
+          ></iframe>
+
+          <!-- PANTALLA DE CORTESÍA ANTE BLOQUEO X-FRAME-OPTIONS / CSP -->
+          <div id="webview-blocked-card" class="webview-blocked-card hidden">
+            <div class="blocked-card-inner">
+              <span class="blocked-icon">🛡️</span>
+              <h3 data-i18n="webviewBlockedTitle">Este medio restringe la vista incrustada</h3>
+              <p data-i18n="webviewBlockedDesc">
+                Por políticas de seguridad (X-Frame-Options o CSP) del portal de origen, la vista WebView no puede mostrarse dentro de un marco. Puedes leer el artículo completo en nuestra vista editorial o abrir el sitio oficial.
+              </p>
+              <div class="blocked-card-actions">
+                <button type="button" id="webview-back-to-full" class="modal-action-btn btn-gold-solid" data-i18n="backToFullReading">
+                  📰 Volver a lectura completa
+                </button>
+                <a
+                  id="webview-blocked-official"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="modal-action-btn"
+                  data-i18n="goOfficialSource"
+                >
+                  Ir a la fuente oficial ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/mockData.js"></script>
+  <script src="/js/cacheManager.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

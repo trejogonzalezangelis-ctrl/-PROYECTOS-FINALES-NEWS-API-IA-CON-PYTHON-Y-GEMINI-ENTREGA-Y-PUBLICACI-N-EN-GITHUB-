@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" role="img" aria-label="AURUM NEWS Logo">
+  <defs>
+    <linearGradient id="goldBrand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2A3"/>
+      <stop offset="35%" stop-color="#F5C518"/>
+      <stop offset="70%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#996515"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="48" height="48" rx="10" fill="#0B0D10" stroke="url(#goldBrand)" stroke-width="2"/>
+  <path d="M26 14L38.5 42H33.5L30.6 35.2H21.4L18.5 42H13.5L26 14ZM26 21.8L22.9 30.8H29.1L26 21.8Z" fill="url(#goldBrand)"/>
+  <text x="62" y="29" font-family="Cinzel, Georgia, serif" font-size="21" font-weight="700" letter-spacing="2.2" fill="url(#goldBrand)">AURUM NEWS</text>
+  <text x="63" y="44" font-family="Montserrat, Arial, sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.1" fill="#A0A8B8">THE GOLD STANDARD</text>
+</svg>

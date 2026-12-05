@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AURUM NEWS Favicon">
+  <defs>
+    <linearGradient id="goldFav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2A3"/>
+      <stop offset="35%" stop-color="#F5C518"/>
+      <stop offset="70%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#996515"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0B0D10"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="url(#goldFav)" stroke-width="2.5"/>
+  <path d="M32 14L48 50H41.5L37.8 41.2H26.2L22.5 50H16L32 14ZM32 23.8L28.1 35.6H35.9L32 23.8Z" fill="url(#goldFav)"/>
+</svg>
